@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Pricing List | Coding Jasim</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+
+    <div class="min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl w-full mx-auto">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h1 class="text-5xl font-extrabold text-gray-900 mb-4 tracking-tight leading-tight">
+                    Find Your Exact Match
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Pick a plan from the left side to immediately view its features and pricing on the right side.
+                </p>
+            </div>
+
+            <!-- Monthly/Annual Toggle Switch -->
+            <div class="flex items-center justify-center space-x-4 mb-16">
+                <span class="text-lg font-medium text-gray-900">Monthly</span>
+                <label for="billing-toggle" class="relative inline-block w-14 h-8 cursor-pointer">
+                    <input type="checkbox" id="billing-toggle" class="opacity-0 w-0 h-0 peer">
+                    <span class="toggle-slider absolute top-0 left-0 right-0 bottom-0 bg-gray-300 rounded-full transition-colors duration-300">
+                        <span class="toggle-knob absolute left-1 top-1 w-6 h-6 bg-white rounded-full shadow-md"></span>
+                    </span>
+                </label>
+                <span class="text-lg font-medium text-gray-900">
+                    Annual 
+                    <span class="hidden sm:inline text-xs font-semibold text-indigo-600 ml-1 py-0.5 px-2 bg-indigo-100 rounded-full">Save 20%</span>
+                </span>
+            </div>
+
+            <!-- Main Interactive Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12">
+
+                <!-- Left Side: Plan Selectors -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Selector 1: Starter -->
+                    <div class="plan-selector-card" data-plan-id="starter">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                        <p class="text-gray-600 mb-4">Perfect for individuals who are just starting out.</p>
+                        <div class="text-lg font-semibold text-gray-800">
+                            From 
+                            <span class="text-2xl font-bold text-indigo-600" 
+                                  data-monthly-price="29" 
+                                  data-annual-price="23">
+                                $23
+                            </span> 
+                            /mo
+                        </div>
+                    </div>
+                    
+                    <!-- Selector 2: Pro -->
+                    <div class="plan-selector-card" data-plan-id="pro">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-2xl font-bold text-gray-900">Pro</h3>
+                            <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Popular</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Designed for expanding team and professionals.</p>
+                        <div class="text-lg font-semibold text-gray-800">
+                            From 
+                            <span class="text-2xl font-bold text-indigo-600"
+                                  data-monthly-price="79" 
+                                  data-annual-price="63">
+                                $63
+                            </span> 
+                            /mo
+                        </div>
+                    </div>
+                    
+                    <!-- Selector 3: Enterprise -->
+                    <div class="plan-selector-card" data-plan-id="enterprise">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                        <p class="text-gray-600 mb-4">Sophisticated solutions for large organizations.</p>
+                        <div class="text-lg font-semibold text-gray-800">
+                            <span class="text-2xl font-bold text-indigo-600">Custom</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Side: Dynamic Details Panel -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 sticky top-8">
+                        
+                        <!-- Dynamic Price Header -->
+                        <div class="border-b border-gray-200 pb-6 mb-6">
+                            <h2 id="plan-name" class="text-3xl font-extrabold text-gray-900 mb-3">Starter</h2>
+                            <p id="plan-description" class="text-lg text-gray-600 mb-6 min-h-[56px]">Ideal for individuals getting started.</q>
+                            
+                            <div class="flex items-baseline">
+                                <span class="text-xl font-bold text-gray-500">$</span>
+                                <span id="plan-price-value" class="text-6xl font-extrabold text-gray-900 mx-1" data-current-price="29">
+                                    29
+                                </span>
+                                <span id="plan-price-period" class="text-xl font-medium text-gray-500">
+                                    per user / mo
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive Slider Section -->
+                        <div id="slider-container" class="space-y-4 my-8">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium text-gray-800">Team Members</span>
+                                <span id="slider-value-display" class="font-bold text-lg text-indigo-600 px-3 py-1 bg-indigo-100 rounded-full">
+                                    5 Members
+                                </span>
+                            </div>
+                            <input type="range" id="team-slider" class="price-slider" min="1" max="50" value="5">
+                        </div>
+
+                        <!-- Interactive Add-Ons Section -->
+                        <div id="add-ons-container" class="space-y-4 mb-8">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-2">Customize Your Plan</h4>
+                            
+                            <!-- Add-on 1 -->
+                            <label class="add-on-label">
+                                <input type="checkbox" class="add-on-checkbox" data-add-on-id="ai">
+                                <div>
+                                    <span class="font-medium text-gray-800">Advanced AI Suite</span>
+                                    <span class="block text-sm text-gray-500">
+                                        +<span class="add-on-price" data-monthly-price="10" data-annual-price="8">$10</span>/mo
+                                    </span>
+                                </div>
+                            </label>
+                            
+                            <!-- Add-on 2 -->
+                            <label class="add-on-label">
+                                <input type="checkbox" class="add-on-checkbox" data-add-on-id="support">
+                                <div>
+                                    <span class="font-medium text-gray-800">24/7 Premium Support</span>
+                                    <span class="block text-sm text-gray-500">
+                                        +<span class="add-on-price" data-monthly-price="15" data-annual-price="12">$15</span>/mo
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+
+
+                        <!-- Dynamic Feature List -->
+                        <div class="mt-8">
+                            <h4 class="text-xl font-semibold text-gray-900 mb-4">Included features:</h4>
+                            <ul id="feature-list" class="space-y-1">
+                                <!-- JavaScript will populate here -->
+                            </ul>
+                        </div>
+
+                        <!-- Button CTA -->
+                        <a href="#" id="cta-button" class="block w-full text-center py-4 px-6 rounded-lg font-semibold text-lg text-white bg-indigo-600 hover:bg-indigo-700 transition-all duration-300 shadow-lg shadow-indigo-500/30 transform hover:scale-[1.02] mt-8">
+                            Get Started with Starter
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
